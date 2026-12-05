@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-shell {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(59, 130, 246, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 92% 0%, rgba(16, 185, 129, 0.1), transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.dark .dashboard-shell {
+  background-color: #020617;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 10% -8%, rgba(59, 130, 246, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 95% 0%, rgba(16, 185, 129, 0.12), transparent 50%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility animate-fadeIn {
+  animation: fadeIn 0.15s ease-out;
+}

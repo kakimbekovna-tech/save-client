@@ -1,0 +1,13 @@
+# Скопируйте в /etc/caddy/Caddyfile и замените домен.
+# Caddy сам выпустит HTTPS-сертификат для домена.
+
+your-domain.kz {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+# Вариант без домена (только HTTP по IP):
+# http://YOUR_SERVER_IP {
+# 	encode gzip
+# 	reverse_proxy 127.0.0.1:3000
+# }
